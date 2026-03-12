@@ -1,0 +1,56 @@
+# Auto-Parse Configuration
+# Copy to auto_parse.toml and customize.
+# All keys are optional -- defaults are used for any missing value.
+
+app_name = "Auto-Parse"
+
+[paths]
+runtime_dir = "."                  # Directory containing server logs
+output_dir_name = "output"         # Subdirectory for parsed output
+crashes_dir_name = "Crashes"       # Subdirectory containing crash dumps
+
+# Extra files to capture on server shutdown (optional)
+# extra_capture_dirs = ["/path/to/client/logs"]
+# extra_capture_globs = ["*.txt", "*.log"]
+
+[server]
+# process_name = "myserver.exe"   # Process to monitor (empty = no monitoring)
+# crash_filename_pattern = ""     # Custom crash filename regex (empty = default)
+
+[watch]
+interval = 5              # Base poll interval (seconds)
+idle_multiplier = 3        # Multiply interval when idle
+idle_threshold = 20        # Polls with no changes before entering idle
+max_interval = 30          # Cap on adaptive interval
+
+[notifications]
+enabled = true             # Master toggle for Windows toast notifications
+on_fatal = true            # Notify on FATAL/CRASH
+on_crash = true            # Notify on new crash dump detected
+on_error = false           # Notify on ERROR (can be noisy)
+
+[dashboard]
+enabled = true             # Generate dashboard.html
+refresh_seconds = 5        # Auto-refresh interval for dashboard
+
+[alerts]
+suppress_known = true      # Only show truly new error patterns
+max_seen = 10000           # Max fingerprints to remember
+
+[tray]
+enabled = false            # System tray icon (requires pystray + Pillow)
+
+[output]
+verbose = false            # Extra detail in output files
+timeline_limit = 500       # Max entries shown in timeline (0 = unlimited)
+
+[pipeline]
+enabled = false
+# Commands to run on server shutdown. Each is a table with:
+#   name, command (list), cwd (optional), timeout (optional), output_file (optional)
+# Example:
+# [[pipeline.commands]]
+# name = "my-analyzer"
+# command = ["python", "analyze.py", "--input", "server.log"]
+# timeout = 120
+# output_file = "analysis_report.txt"
