@@ -1,5 +1,7 @@
 # Auto-Parse
 
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License: MIT](https://img.shields.io/github/license/VoxCore84/auto-parse) ![GitHub release](https://img.shields.io/github/v/release/VoxCore84/auto-parse)
+
 Session-aware log monitoring and debugging pipeline with plugin parsers, alert fingerprinting, HTML dashboard, and system tray integration.
 
 Watches your server's log files, categorizes entries, deduplicates alerts, and generates rich output -- text reports, an auto-refreshing HTML dashboard, and desktop notifications for critical events.
